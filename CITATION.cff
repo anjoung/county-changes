@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this data, please cite it as below."
+type: dataset
+title: "Historical county changes, 1790–1990"
+abstract: "Every U.S. county formed, abolished, merged, split or renamed between 1790 and 1990, as CSV and JSON files. Read from Richard L. Forstall's Census Bureau compilation, with the book's page and words for every event."
+authors:
+  - family-names: Joung
+    given-names: Andrew
+    orcid: "https://orcid.org/0000-0003-0325-8384"
+    website: "https://andrewjoung.com"
+url: "https://andrewjoung.com/county-changes/"
+repository-code: "https://github.com/anjoung/county-changes"
+license: CC-BY-4.0
+version: 1.0.0

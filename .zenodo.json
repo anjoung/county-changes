@@ -1,0 +1,31 @@
+{
+  "title": "Historical county changes, 1790–1990",
+  "upload_type": "dataset",
+  "description": "<p>Every U.S. county formed, abolished, merged, split or renamed between 1790 and 1990, as CSV and JSON files. Read from Richard L. Forstall&#x27;s Census Bureau compilation, with the book&#x27;s page and words for every event.</p>",
+  "creators": [
+    {
+      "name": "Joung, Andrew",
+      "orcid": "0000-0003-0325-8384"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "keywords": [
+    "counties",
+    "county boundaries",
+    "FIPS",
+    "historical geography",
+    "census"
+  ],
+  "references": [
+    "Forstall, Richard L. (1996). Population of States and Counties of the United States: 1790 to 1990. U.S. Bureau of the Census."
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://andrewjoung.com/county-changes/",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}

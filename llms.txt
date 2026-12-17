@@ -4,17 +4,17 @@
 
 ## Data
 
-- [county_changes.csv](https://counties.andrewjoung.com/data/county_changes.csv): Reports every county-level event: the county and its FIPS code, what happened, the other county involved and its role, the census interval, the year where the book prints one, the population moved, and the book's page and words.
-- [county_changes.json](https://counties.andrewjoung.com/data/county_changes.json): The same events, as JSON records.
-- [counties.csv](https://counties.andrewjoung.com/data/counties.csv): Reports every county: the censuses it appears in, its Notes cell, and its Part IV dates and FIPS code.
-- [counties.json](https://counties.andrewjoung.com/data/counties.json): The same counties, as JSON records.
-- [Data dictionary](https://counties.andrewjoung.com/data/README.md): Every column of both files, the vocabularies, how it was made, the caveats.
-- [datapackage.json](https://counties.andrewjoung.com/datapackage.json): A [Frictionless](https://datapackage.org/) Data Package describing both files with column types.
+- [county_changes.csv](https://andrewjoung.com/county-changes/data/county_changes.csv): Reports every county-level event: the county and its FIPS code, what happened, the other county involved and its role, the census interval, the year where the book prints one, the population moved, and the book's page and words.
+- [county_changes.json](https://andrewjoung.com/county-changes/data/county_changes.json): The same events, as JSON records.
+- [counties.csv](https://andrewjoung.com/county-changes/data/counties.csv): Reports every county: the censuses it appears in, its Notes cell, and its Part IV dates and FIPS code.
+- [counties.json](https://andrewjoung.com/county-changes/data/counties.json): The same counties, as JSON records.
+- [Data dictionary](https://andrewjoung.com/county-changes/data/README.md): Every column of both files, the vocabularies, how it was made, the caveats.
+- [datapackage.json](https://andrewjoung.com/county-changes/datapackage.json): A [Frictionless](https://datapackage.org/) Data Package describing both files with column types.
 
 ## Checks
 
-- [Bailey and Goodman-Bacon's county changes, row by row](https://counties.andrewjoung.com/bgb.html): their appendix Tables A4 and A5 against this log; 33 of 40 verified, 7 are decisions of theirs.
-- State pages at https://counties.andrewjoung.com/state/{xx}.html (two-letter code) list a state's units; county pages at https://counties.andrewjoung.com/county/{slug}.html give each unit's events as sentences with the scan linked.
+- [Bailey and Goodman-Bacon's county changes, row by row](https://andrewjoung.com/county-changes/bgb.html): their appendix Tables A4 and A5 against this log; 33 of 40 verified, 7 are decisions of theirs.
+- State pages at https://andrewjoung.com/county-changes/state/{xx}.html (two-letter code) list a state's units; county pages at https://andrewjoung.com/county-changes/county/{slug}.html give each unit's events as sentences with the scan linked.
 
 ## Citation
 

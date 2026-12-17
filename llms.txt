@@ -18,4 +18,4 @@
 
 ## Citation
 
-Joung, Andrew (2026). Historical county changes, 1790–1990, derived from Forstall (1996).
+Joung, Andrew (2026). Historical county changes, 1790–1990, derived from Forstall (1996). https://doi.org/10.5281/zenodo.25313305

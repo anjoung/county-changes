@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data — Historical county changes, 1790–1990</title>
+<style>
+:root { --border: #e2dac8; --header-bg: #2b2825; --zebra: #f1ebda;
+  --accent: #2b2825; --muted: #6b6358; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem 1.25rem 3rem; font-family: -apple-system,
+  BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px;
+  color: #2b2825; background: #fbf8f0; line-height: 1.45; }
+a { color: var(--accent); text-underline-offset: 2px;
+  text-decoration-color: rgba(43, 40, 37, 0.35); }
+.wrap { max-width: 72rem; margin: 0 auto; }
+nav.tabs { display: flex; gap: 0.25rem; margin: 0 0 0.9rem;
+  border-bottom: 1px solid var(--border); }
+nav.tabs a { padding: 0.3rem 0.85rem; font-size: 13px; text-decoration: none;
+  color: var(--muted); border: 1px solid transparent; border-bottom: 0;
+  border-radius: 6px 6px 0 0; margin-bottom: -1px; }
+nav.tabs a:hover { color: var(--accent); background: var(--zebra); }
+nav.tabs a[aria-current="page"] { color: var(--accent); font-weight: 600;
+  background: #fbf8f0; border-color: var(--border);
+  border-bottom: 1px solid #fbf8f0; }
+nav.tabs a:focus-visible { outline: 2px solid var(--header-bg);
+  outline-offset: 2px; }
+h1 { font-size: 1.4rem; margin: 0 0 0.35rem; }
+h2 { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; }
+h3 { font-size: 0.95rem; margin: 1.1rem 0 0.35rem; }
+.crumbs { font-size: 12.5px; margin: 0 0 0.75rem; color: var(--muted); }
+.crumbs a { text-decoration: none; }
+.about { max-width: 60rem; }
+.about p { margin: 0.4rem 0; }
+p.facts { margin: 0.3rem 0; overflow-wrap: anywhere; }
+table.listing { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+table.listing th, table.listing td { text-align: left; padding: 6px 10px;
+  border-bottom: 1px solid var(--border); vertical-align: top; }
+table.listing thead th { background: var(--header-bg); color: #fbf8f0;
+  cursor: pointer; user-select: none; white-space: nowrap; position: sticky;
+  top: 0; z-index: 2; }
+table.listing thead th:hover { background: #6b6358; }
+table.listing thead th .arrow { opacity: 0.5; font-size: 10px; margin-left: 4px; }
+table.listing thead th button { font: inherit; color: inherit; background: none;
+  border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; }
+table.listing thead th button:focus-visible { outline: 2px solid #fbf8f0;
+  outline-offset: 3px; border-radius: 2px; }
+table.listing tbody tr:nth-child(even) { background: var(--zebra); }
+table.listing td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.plain thead th, table.plain thead th:hover { cursor: default;
+  user-select: auto; position: static; background: var(--header-bg); }
+q { quotes: "\201C" "\201D"; }
+.hint { color: var(--muted); font-size: 12px; }
+.foot { margin-top: 2rem; color: var(--muted); font-size: 11.5px; }
+.foot + .foot { margin-top: 0.5rem; }
+
+table.files { border-collapse: collapse; width: 100%; max-width: 60rem;
+  margin: 0.3rem 0 0.6rem; }
+table.files th, table.files td { text-align: left; padding: 6px 14px 6px 0;
+  border-bottom: 1px solid var(--border); vertical-align: top; }
+table.files th { font-size: 12px; font-weight: 600; color: var(--muted); }
+table.files td:first-child, table.files td.formats { white-space: nowrap; }
+table.files td.formats a { font-weight: 600; text-decoration: none; }
+p.more-files { max-width: 60rem; margin: 0.5rem 0; }
+p.cite { font-size: 13px; max-width: 60rem; overflow-wrap: anywhere; }
+p.coverage { max-width: 60rem; margin: 0.2rem 0 0.8rem; }
+p.agents { max-width: 60rem; margin: 0.5rem 0; }
+ul.sources { margin: 0.3rem 0 0.6rem; padding-left: 1.1rem; max-width: 60rem; }
+ul.sources li { margin: 0.45rem 0; overflow-wrap: anywhere; }
+@media (max-width: 46rem) {
+  table.files thead { display: none; }
+  table.files tr { display: grid; grid-template-columns: 1fr auto; gap: 0 0.6rem;
+    padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+  table.files td { border: 0; padding: 0; }
+  table.files td:nth-child(2) { grid-row: 2; grid-column: 1 / -1; font-size: 12.5px;
+    color: var(--muted); }
+  table.files td.formats { grid-row: 1; grid-column: 2; }
+}
+</style>
+<meta name="description" content="The four tables of Historical county changes, 1790–1990, as CSV and Parquet files: county units for a panel, links, the book&#x27;s events and counties.">
+<link rel="canonical" href="https://andrewjoung.com/county-changes/data.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Historical county changes, 1790–1990", "description": "Richard L. Forstall's Population of States and Counties of the United States: 1790 to 1990 (U.S. Bureau of the Census, 1996) is an important research resource for anyone who works in economic history. Counties have changed over the course of history. New counties have emerged and some have been abolished. Forstall compiled every major change the Census Bureau recorded: counties formed, abolished, merged, split, or renamed. The trouble is that it is a book, and a tedious one, so researchers who use it usually code up the years they need and stop. I had an LLM read the whole thing and turn it into one machine-readable file, free to use under CC BY 4.0. As a check on accuracy, I compared it with the county changes that Martha Bailey and Andrew Goodman-Bacon coded by hand for their 2015 paper. For every one of their changes that comes from this book, this file reproduces their coding exactly.", "url": "https://andrewjoung.com/county-changes/", "usageInfo": "https://andrewjoung.com/county-changes/llms.txt", "identifier": "https://doi.org/10.5281/zenodo.25313305", "version": "2.0.0", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "sameAs": "https://github.com/anjoung/county-changes", "creator": {"@type": "Person", "name": "Andrew Joung", "url": "https://andrewjoung.com", "sameAs": "https://orcid.org/0000-0003-0325-8384"}, "temporalCoverage": "1790/1990", "spatialCoverage": {"@type": "Place", "name": "United States"}, "keywords": ["counties", "county boundaries", "county units", "FIPS", "panel data", "historical geography", "census"], "isBasedOn": {"@type": "Book", "name": "Population of States and Counties of the United States: 1790 to 1990", "author": {"@type": "Person", "name": "Richard L. Forstall"}, "datePublished": "1996", "publisher": {"@type": "Organization", "name": "U.S. Bureau of the Census"}}, "distribution": [{"@type": "DataDownload", "name": "county_changes.csv", "description": "CSV: one row per event, one thing the book says about one county.", "contentUrl": "https://andrewjoung.com/county-changes/data/county_changes.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "county_changes.parquet", "description": "Parquet: one row per event, one thing the book says about one county.", "contentUrl": "https://andrewjoung.com/county-changes/data/county_changes.parquet", "encodingFormat": "application/vnd.apache.parquet"}, {"@type": "DataDownload", "name": "counties.csv", "description": "CSV: one row per county.", "contentUrl": "https://andrewjoung.com/county-changes/data/counties.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "counties.parquet", "description": "Parquet: one row per county.", "contentUrl": "https://andrewjoung.com/county-changes/data/counties.parquet", "encodingFormat": "application/vnd.apache.parquet"}, {"@type": "DataDownload", "name": "county_links.csv", "description": "CSV: one row per pair of counties and census interval.", "contentUrl": "https://andrewjoung.com/county-changes/data/county_links.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "county_links.parquet", "description": "Parquet: one row per pair of counties and census interval.", "contentUrl": "https://andrewjoung.com/county-changes/data/county_links.parquet", "encodingFormat": "application/vnd.apache.parquet"}, {"@type": "DataDownload", "name": "county_units.csv", "description": "CSV: one row per start census and county.", "contentUrl": "https://andrewjoung.com/county-changes/data/county_units.csv", "encodingFormat": "text/csv"}, {"@type": "DataDownload", "name": "county_units.parquet", "description": "Parquet: one row per start census and county.", "contentUrl": "https://andrewjoung.com/county-changes/data/county_units.parquet", "encodingFormat": "application/vnd.apache.parquet"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<nav class="tabs" aria-label="Site"><a href="index.html">Home</a><a href="data.html" aria-current="page">Data</a></nav>
+<h1>Data</h1>
+<p class="coverage">Coverage: the censuses of 1790 to 1990, for the 50 states and the District of Columbia.</p>
+<table class="files" id="downloads"><thead><tr><th>File</th><th>Use it to</th>
+<th>Download</th></tr></thead>
+<tbody><tr><td><code>county_units</code></td><td>Build a county panel with fixed boundaries: which counties to add together for a panel that starts at a given census</td><td class="formats"><a href="data/county_units.csv">CSV</a> · <a href="data/county_units.parquet">Parquet</a></td></tr><tr><td><code>county_links</code></td><td>See which pairs of counties exchanged territory, and in which census interval</td><td class="formats"><a href="data/county_links.csv">CSV</a> · <a href="data/county_links.parquet">Parquet</a></td></tr><tr><td><code>county_changes</code></td><td>Read what the book says: every county formed, abolished, renamed or changed, with the page and the book&#x27;s words</td><td class="formats"><a href="data/county_changes.csv">CSV</a> · <a href="data/county_changes.parquet">Parquet</a></td></tr><tr><td><code>counties</code></td><td>Look up a county&#x27;s code, its name and the censuses it appears in</td><td class="formats"><a href="data/counties.csv">CSV</a> · <a href="data/counties.parquet">Parquet</a></td></tr></tbody></table>
+<p class="more-files"><a href="data/data_dictionary.pdf" download>Data dictionary</a> · <a href="code/build_units.py" download>build_units.py</a></p>
+<p class="agents" id="agents">The data alone are in a public repository:
+<a href="https://github.com/anjoung/county-changes-data">github.com/anjoung/county-changes-data</a>.</p>
+<p class="cite">Cite as: Joung, Andrew (2026). Historical county changes, 1790–1990, derived from Forstall (1996). <a href="https://doi.org/10.5281/zenodo.25313305">https://doi.org/10.5281/zenodo.25313305</a></p>
+<h2 id="check">Check the work</h2>
+<div class="about">
+<p><a href="bgb.html">Bailey and Goodman-Bacon's county changes</a> (2015,
+appendix Tables A4 and A5), row by row against these tables.</p>
+</div>
+<h2 id="sources">Sources</h2>
+<ul class="sources"><li><b>The book.</b> Richard L. Forstall (1996), <i>Population of States and Counties of the United States: 1790 to 1990</i>, U.S. Bureau of the Census. A work of the U.S. government, in the public domain in the United States, as are the scans of its pages on this site.</li><li><b>County and state maps.</b> Drawn for this site from the boundaries of the Newberry Library's <a href="https://publications.newberry.org/ahcb/"><i>Atlas of Historical County Boundaries</i></a>. Credit: Siczewicz, Peter. U.S. Historical Counties (Generalized .001 deg). Dataset. Emily Kelley, digital comp. Atlas of Historical County Boundaries, ed. by John H. Long. Chicago: The Newberry Library, 2011. The atlas's <a href="https://publications.newberry.org/ahcb/about/">about page</a> says: <q>The Atlas data is released under Creative Commons CC0 1.0 Universal (Public Domain Dedication). You may use it without requesting permission.</q> The drawings are offered under CC BY 4.0 with that credit kept. The atlas also stands behind the partners of 8 events in the tables. <a href="NOTICE.md">The license notice</a> gives the Newberry's terms in full. The maps draw the legal boundaries of the atlas on census day. The census did not report every county the atlas draws, and the book lists some areas that the atlas draws as land in no county, such as Hawaii's islands in 1900. On the maps, land counts as American from the year the United States took possession: Florida in 1821, Texas in 1845, the Oregon Country in 1846. Before 1845 the atlas draws a few early counties of Louisiana and Arkansas Territory over land that is Texas today. At the 1810 census the atlas draws the five districts of Louisiana Territory across the Louisiana Purchase north of today's Louisiana. By the 1820 census it draws each of them much smaller. Where the atlas holds two layers over the same land, the map draws the one the book names at that census.</li></ul>
+<p class="foot">Compiled by <a href="https://andrewjoung.com">Andrew Joung</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source: Richard L. Forstall (1996), <i>Population of States and Counties of the United States: 1790 to 1990</i>, U.S. Bureau of the Census (public domain).</p>
+</div>
+
+</body>
+</html>

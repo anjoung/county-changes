@@ -1,21 +1,43 @@
 # Historical county changes, 1790–1990
 
-> Richard L. Forstall's Population of States and Counties of the United States: 1790 to 1990 (U.S. Bureau of the Census, 1996) is an important research resource for anyone who works in economic history. Counties have changed over the course of history. New counties have emerged and some have been abolished. Forstall compiled every major change the Census Bureau recorded: counties formed, abolished, merged, split, or renamed. The trouble is that it is a book, and a tedious one, so researchers who use it usually code up the years they need and stop. I had an LLM read the whole thing and turn it into one machine-readable file, free to use under CC BY 4.0. As a check on accuracy, I compared it with the county changes that Martha Bailey and Andrew Goodman-Bacon coded by hand for their 2015 paper. For every one of their changes that comes from this book, this file reproduces their coding exactly.
+> Every U.S. county formed, abolished, merged, split or renamed between 1790 and 1990, as four tables. The source is Richard L. Forstall, *Population of States and Counties of the United States: 1790 to 1990* (U.S. Bureau of the Census, 1996). A language model read the book. Every event gives the book's page and words. Version 2.0.0.
 
-## Data
+## The files
 
-- [county_changes.csv](https://andrewjoung.com/county-changes/data/county_changes.csv): Reports every county-level event: the county and its FIPS code, what happened, the other county involved and its role, the census interval, the year where the book prints one, the population moved, and the book's page and words.
-- [county_changes.json](https://andrewjoung.com/county-changes/data/county_changes.json): The same events, as JSON records.
-- [counties.csv](https://andrewjoung.com/county-changes/data/counties.csv): Reports every county: the censuses it appears in, its Notes cell, and its Part IV dates and FIPS code.
-- [counties.json](https://andrewjoung.com/county-changes/data/counties.json): The same counties, as JSON records.
-- [Data dictionary](https://andrewjoung.com/county-changes/data/README.md): Every column of both files, the vocabularies, how it was made, the caveats.
-- [datapackage.json](https://andrewjoung.com/county-changes/datapackage.json): A [Frictionless](https://datapackage.org/) Data Package describing both files with column types.
+Each table comes as CSV and Parquet, with the same rows and columns, in the folder `data/`.
 
-## Checks
+| File | Use it to | Main columns |
+| --- | --- | --- |
+| `county_units` | Build a county panel with fixed boundaries: which counties to add together for a panel that starts at a given census | `start_census`, `county_id`, `fips`, `unit_id`, `unit_size` |
+| `county_links` | See which pairs of counties exchanged territory, and in which census interval | `county_id_1`, `county_id_2`, `census_before`, `census_after`, `pools_through`, `event_ids` |
+| `county_changes` | Read what the book says: every county formed, abolished, renamed or changed, with the page and the book's words | `event_id`, `county_id`, `event_type`, `partner_id`, `census_before`, `census_after`, `event_year`, `pdf_page`, `quote` |
+| `counties` | Look up a county's code, its name and the censuses it appears in | `county_id`, `name`, `state_abbr`, `fips`, `fips_source`, `first_census`, `last_census` |
 
-- [Bailey and Goodman-Bacon's county changes, row by row](https://andrewjoung.com/county-changes/bgb.html): their appendix Tables A4 and A5 against this log; 33 of 40 verified, 7 are decisions of theirs.
-- State pages at https://andrewjoung.com/county-changes/state/{xx}.html (two-letter code) list a state's units; county pages at https://andrewjoung.com/county-changes/county/{slug}.html give each unit's events as sentences with the scan linked.
+The address of a file: `https://andrewjoung.com/county-changes/data/county_units.csv`. Change the name and the ending for the other files.
 
-## Citation
+The 3,141 counties of the 1990 census are the rows of `counties` with `fips_source` equal to `census_1990`.
 
-Joung, Andrew (2026). Historical county changes, 1790–1990, derived from Forstall (1996). https://doi.org/10.5281/zenodo.25313305
+`event_type` in `county_changes` takes one of these values: `birth`, `abolition`, `rename`, `boundary_change`, `reported_with` and `other`.
+
+## Three rules
+
+1. **Read every code as text.** `fips`, `unit_id` and the other codes have leading zeros. A numeric read turns `01003` into `1003`. The Parquet files carry the types. A CSV read must set them.
+2. **Join the tables to each other on `county_id`, and to outside data on `fips`.** `fips` is the standard five-digit code. Some counties that ended long ago have none.
+3. **Use one start census at a time.** `county_units` stacks 20 start censuses, 1790 to 1980. Keep the rows of one: the last start census at or before the panel's first year. Then add up within `unit_id`.
+
+## Three limits
+
+1. The tables end at the 1990 census. For later changes, see the Census Bureau's [list of county changes](https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.html).
+2. The book's notes record the changes that the Census Bureau noted. A change that they leave out is not in the tables, and Part IV of the book counts some of those as significant.
+3. A language model read the book. Check a row that matters against the page it cites. The scans are on the site, at `https://andrewjoung.com/county-changes/`. The scan of a page is at that address plus `pages/p`, the scan page number `pdf_page` in three digits, and `.jpg`, for example `pages/p051.jpg`.
+
+## More
+
+- [`data/README.md`](https://andrewjoung.com/county-changes/data/README.md): the data dictionary. Every column, and how the units are built in short. The same text as a PDF is `data/data_dictionary.pdf`.
+- [`recipes.md`](https://andrewjoung.com/county-changes/recipes.md): worked examples in Python, R and Stata, and the rules in full.
+- [`code/build_units.py`](https://andrewjoung.com/county-changes/code/build_units.py): rebuilds the links and the units, with options for other conventions and for a panel that ends before 1990.
+- [`datapackage.json`](https://andrewjoung.com/county-changes/datapackage.json): the column types, for programs.
+- The site, with a page for every county: https://andrewjoung.com/county-changes/
+- [`data/NOTES.md`](https://andrewjoung.com/county-changes/data/NOTES.md): the exact rules, how the data was made, known pitfalls, and the changes from version 1.
+
+License: CC BY 4.0. Cite as: Joung, Andrew (2026). Historical county changes, 1790–1990, derived from Forstall (1996). https://doi.org/10.5281/zenodo.25313305

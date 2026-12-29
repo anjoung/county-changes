@@ -5,17 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iowa — Historical county changes, 1790–1990</title>
 <style>
-:root { --border: #e2dac8; --header-bg: #2b2825; --zebra: #f1ebda; --accent: #2b2825; --muted: #6b6358; }
+:root { --border: #e2dac8; --header-bg: #2b2825; --zebra: #f1ebda;
+  --accent: #2b2825; --muted: #6b6358; }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 1rem 1.25rem 3rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 14px; color: #2b2825; background: #fbf8f0; line-height: 1.45; }
-a { color: var(--accent); text-underline-offset: 2px; text-decoration-color: rgba(43, 40, 37, 0.35); }
+body { margin: 0; padding: 1rem 1.25rem 3rem; font-family: -apple-system,
+  BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px;
+  color: #2b2825; background: #fbf8f0; line-height: 1.45; }
+a { color: var(--accent); text-underline-offset: 2px;
+  text-decoration-color: rgba(43, 40, 37, 0.35); }
 .wrap { max-width: 72rem; margin: 0 auto; }
-.site-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 0.9rem;
-  padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); font-size: 13px; }
-.site-head a { text-decoration: none; }
-.site-head .brand { font-weight: 600; color: var(--header-bg); }
-.site-head .site-nav a { font-weight: 500; color: var(--accent); }
+nav.tabs { display: flex; gap: 0.25rem; margin: 0 0 0.9rem;
+  border-bottom: 1px solid var(--border); }
+nav.tabs a { padding: 0.3rem 0.85rem; font-size: 13px; text-decoration: none;
+  color: var(--muted); border: 1px solid transparent; border-bottom: 0;
+  border-radius: 6px 6px 0 0; margin-bottom: -1px; }
+nav.tabs a:hover { color: var(--accent); background: var(--zebra); }
+nav.tabs a[aria-current="page"] { color: var(--accent); font-weight: 600;
+  background: #fbf8f0; border-color: var(--border);
+  border-bottom: 1px solid #fbf8f0; }
+nav.tabs a:focus-visible { outline: 2px solid var(--header-bg);
+  outline-offset: 2px; }
 h1 { font-size: 1.4rem; margin: 0 0 0.35rem; }
 h2 { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; }
 h3 { font-size: 0.95rem; margin: 1.1rem 0 0.35rem; }
@@ -23,61 +32,150 @@ h3 { font-size: 0.95rem; margin: 1.1rem 0 0.35rem; }
 .crumbs a { text-decoration: none; }
 .about { max-width: 60rem; }
 .about p { margin: 0.4rem 0; }
-p.facts { margin: 0.3rem 0; }
-ul.cards { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-ul.cards li a { display: inline-block; padding: 0.45rem 0.85rem; border: 1px solid var(--border); border-radius: 6px;
-  text-decoration: none; background: #fbf8f0; }
-ul.cards li a:hover { background: var(--zebra); border-color: var(--accent); }
+p.facts { margin: 0.3rem 0; overflow-wrap: anywhere; }
 table.listing { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
-table.listing th, table.listing td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-table.listing thead th { background: var(--header-bg); color: #fbf8f0; cursor: pointer; user-select: none; white-space: nowrap;
-  position: sticky; top: 0; z-index: 2; }
+table.listing th, table.listing td { text-align: left; padding: 6px 10px;
+  border-bottom: 1px solid var(--border); vertical-align: top; }
+table.listing thead th { background: var(--header-bg); color: #fbf8f0;
+  cursor: pointer; user-select: none; white-space: nowrap; position: sticky;
+  top: 0; z-index: 2; }
 table.listing thead th:hover { background: #6b6358; }
 table.listing thead th .arrow { opacity: 0.5; font-size: 10px; margin-left: 4px; }
+table.listing thead th button { font: inherit; color: inherit; background: none;
+  border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; }
+table.listing thead th button:focus-visible { outline: 2px solid #fbf8f0;
+  outline-offset: 3px; border-radius: 2px; }
 table.listing tbody tr:nth-child(even) { background: var(--zebra); }
 table.listing td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.plain thead th, table.plain thead th:hover { cursor: default;
+  user-select: auto; position: static; background: var(--header-bg); }
 q { quotes: "\201C" "\201D"; }
 .hint { color: var(--muted); font-size: 12px; }
-#search { width: 100%; max-width: 34rem; padding: 0.5rem 0.7rem; font-size: 14px; border: 1px solid var(--border);
-  border-radius: 6px; margin: 0.25rem 0 0.5rem; }
-#search-results { margin: 0.5rem 0; }
-#search-results ul { list-style: none; padding: 0; margin: 0; }
-#search-results li { padding: 4px 0; border-bottom: 1px solid #e2dac8; }
-ul.dl-list { margin: 0.3rem 0 0.6rem; padding-left: 1.1rem; }
-ul.dl-list li { margin: 0.25rem 0; }
-ul.events { padding-left: 1.2rem; max-width: 60rem; }
-ul.events li { margin: 0.35rem 0; }
+.foot { margin-top: 2rem; color: var(--muted); font-size: 11.5px; }
+.foot + .foot { margin-top: 0.5rem; }
+
 figure.map { margin: 0.5rem 0 0.9rem; }
 figure.map .frame { position: relative; display: inline-block; line-height: 0; }
 figure.map .frame img { display: block; }
 figure.map .frame img.over { position: absolute; left: 0; top: 0; }
-figure.map figcaption { font-size: 12px; color: var(--muted); margin-top: 0.3rem; }
-.foot { margin-top: 2rem; color: var(--muted); font-size: 11.5px; }
-.foot + .foot { margin-top: 0.5rem; }
-figure.band { margin: 0 0 1rem; }
-figure.band img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; }
-figure.band figcaption { font-size: 11.5px; color: var(--muted); margin-top: 0.3rem; }
-p.lead { font-size: 15px; max-width: 60rem; margin: 0.2rem 0 1rem; }
-ul.files { list-style: none; padding: 0; margin: 0.4rem 0 0.8rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 0.4rem 1.5rem; }
-ul.files li { padding: 0.35rem 0; border-bottom: 1px solid #e2dac8; }
-ul.files li a { font-weight: 600; text-decoration: none; }
-ul.files li .hint { display: block; }
-p.cite { font-size: 13px; max-width: 60rem; }
+figure.map figcaption { font-size: 12px; color: var(--muted); margin-top: 0.3rem;
+  max-width: 34rem; }
+table.listing td.censuses { white-space: normal; }
+
+.census-map { --same: #f1ebda; --changed: #ecd09a; --new: #d99672;
+  --none: #6b8f8a; --heavy: #4d4435; }
+.census-map.state { max-width: 46rem; }
+.census-map.state.tall { max-width: 34rem; }
+.census-map svg { display: block; width: 100%; height: auto;
+  touch-action: manipulation; }
+.census-map .fill { stroke-width: 0.4; stroke-linejoin: round; }
+.census-map path.same { fill: var(--same); stroke: var(--same); }
+.census-map path.changed { fill: var(--changed); stroke: var(--changed); }
+.census-map path.new { fill: var(--new); stroke: var(--new); }
+.census-map path.none { fill: var(--none); stroke: var(--none); }
+.census-map .line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.census-map .thin { stroke: rgba(62, 50, 26, 0.5); stroke-width: 0.4; }
+.census-map .heavy { stroke: var(--heavy); stroke-width: 0.9; }
+.census-map .outline { stroke: #8f8672; stroke-width: 0.5; }
+.census-map .hov { fill: rgba(43, 40, 37, 0.14); stroke: #2b2825;
+  stroke-width: 1.3; stroke-linejoin: round; pointer-events: none; }
+.census-map.state .thin { stroke-width: 0.6; }
+.census-map.state .heavy { stroke-width: 1.3; }
+.census-map.state .outline { stroke: #2b2825; stroke-width: 1; }
+.census-map.state .fill { stroke-width: 0.6; }
+.census-map .controls { display: flex; align-items: flex-start; gap: 1rem;
+  margin: 0.6rem 0 0.35rem; }
+.census-map button { font: inherit; padding: 0.4rem 0.9rem;
+  border: 1px solid #2b2825; border-radius: 6px; background: #fbf8f0;
+  color: #2b2825; cursor: pointer; min-width: 4.6rem; flex: none; }
+.census-map button:hover { background: var(--zebra); }
+.census-map button:focus-visible, .census-map input:focus-visible {
+  outline: 2px solid #2b2825; outline-offset: 2px; }
+.census-map .slide { flex: 1 1 auto; min-width: 0; padding-top: 0.55rem;
+  container-type: inline-size; }
+.census-map input[type=range] { display: block; width: 100%;
+  accent-color: #2b2825; margin: 0; }
+.census-map .ticks { position: relative; height: 1.3rem; margin: 0.3rem 8px 0;
+  font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.census-map .ticks span { position: absolute; top: 0;
+  transform: translateX(-50%); white-space: nowrap; }
+.census-map .ticks span.on { font-weight: 700; color: #2b2825; }
+@container (min-width: 381px) and (max-width: 700px) {
+  .census-map .ticks span:not(.d2):not(.on),
+  .census-map .ticks span.near1 { display: none; }
+}
+@container (max-width: 380px) {
+  .census-map .ticks span:not(.d5):not(.on),
+  .census-map .ticks span.near1, .census-map .ticks span.near2 { display: none; }
+}
+.census-map ul.key { list-style: none; padding: 0; margin: 0.2rem 0 0.5rem;
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1.3rem; }
+.census-map ul.key li { display: flex; gap: 0.45rem; align-items: center; }
+.census-map ul.key i { display: inline-block; width: 1.15rem; height: 0.8rem;
+  flex: none; border: 1px solid #a89f8b; }
+.census-map ul.key i.new { background: var(--new); }
+.census-map ul.key i.changed { background: var(--changed); }
+.census-map ul.key i.same { background: var(--same); }
+.census-map ul.key i.none { background: var(--none); }
+.census-map ul.key i.not-yet { background: repeating-linear-gradient(45deg,
+  #d3d7dc 0 3px, #8e98a4 3px 4.2px); }
+.census-map .info { padding: 0.45rem 0.7rem; border: 1px solid var(--border);
+  border-radius: 6px; background: #fffdf7; min-height: 2.65em; }
+.census-map .info.empty { color: var(--muted); }
+.census-map.state .info { min-height: 4.1em; }
+figure.census { margin: 0.5rem 0 0.9rem; }
+figure.census figcaption { font-size: 12px; color: var(--muted);
+  margin-top: 0.3rem; max-width: none; }
+@media (max-width: 1000px) {
+  .census-map .info { min-height: 4.1em; }
+}
 </style>
+<noscript><style>.census-map, figure.no-script-off { display: none; }</style></noscript>
 </head>
 <body>
 <div class="wrap">
-<header class="site-head"><a class="brand" href="../index.html">Historical county changes, 1790–1990</a><nav class="site-nav"><a href="../index.html#downloads">Downloads</a></nav></header>
+<nav class="tabs" aria-label="Site"><a href="../index.html">Home</a><a href="../data.html">Data</a></nav>
 <p class="crumbs"><a href="../index.html">Historical county changes, 1790–1990</a> &rsaquo; Iowa</p><h1>Iowa</h1>
-<figure class="map"><div class="frame"><img src="../img/bg_ia_19900401.svg" width="240" height="158" alt=""></div><figcaption>Counties at the 1990 census</figcaption></figure>
-<table class="listing sortable"><thead><tr><th>Name<span class="arrow">↕</span></th><th>Unit<span class="arrow">↕</span></th><th>Existed<span class="arrow">↕</span></th><th>FIPS<span class="arrow">↕</span></th></tr></thead><tbody><tr><td><a href="../county/ia-county-adair.html">Adair County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19001</td></tr><tr><td><a href="../county/ia-county-adams.html">Adams County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19003</td></tr><tr><td><a href="../county/ia-county-allamakee.html">Allamakee County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19005</td></tr><tr><td><a href="../county/ia-county-appanoose.html">Appanoose County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19007</td></tr><tr><td><a href="../county/ia-county-audubon.html">Audubon County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19009</td></tr><tr><td><a href="../county/ia-county-benton.html">Benton County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19011</td></tr><tr><td><a href="../county/ia-county-black-hawk.html">Black Hawk County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19013</td></tr><tr><td><a href="../county/ia-county-boone.html">Boone County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19015</td></tr><tr><td><a href="../county/ia-county-bremer.html">Bremer County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19017</td></tr><tr><td><a href="../county/ia-county-buchanan.html">Buchanan County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19019</td></tr><tr><td><a href="../county/ia-county-buena-vista.html">Buena Vista County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19021</td></tr><tr><td><a href="../county/ia-county-butler.html">Butler County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19023</td></tr><tr><td><a href="../county/ia-county-calhoun.html">Calhoun County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19025</td></tr><tr><td><a href="../county/ia-county-carroll.html">Carroll County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19027</td></tr><tr><td><a href="../county/ia-county-cass.html">Cass County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19029</td></tr><tr><td><a href="../county/ia-county-cedar.html">Cedar County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19031</td></tr><tr><td><a href="../county/ia-county-cerro-gordo.html">Cerro Gordo County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19033</td></tr><tr><td><a href="../county/ia-county-cherokee.html">Cherokee County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19035</td></tr><tr><td><a href="../county/ia-county-chickasaw.html">Chickasaw County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19037</td></tr><tr><td><a href="../county/ia-county-clarke.html">Clarke County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19039</td></tr><tr><td><a href="../county/ia-county-clay.html">Clay County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19041</td></tr><tr><td><a href="../county/ia-county-clayton.html">Clayton County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19043</td></tr><tr><td><a href="../county/ia-county-clinton.html">Clinton County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19045</td></tr><tr><td><a href="../county/ia-county-crawford.html">Crawford County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19047</td></tr><tr><td><a href="../county/ia-county-dallas.html">Dallas County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19049</td></tr><tr><td><a href="../county/ia-county-davis.html">Davis County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19051</td></tr><tr><td><a href="../county/ia-county-decatur.html">Decatur County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19053</td></tr><tr><td><a href="../county/ia-county-delaware.html">Delaware County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19055</td></tr><tr><td><a href="../county/ia-county-des-moines.html">Des Moines County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19057</td></tr><tr><td><a href="../county/ia-county-dickinson.html">Dickinson County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19059</td></tr><tr><td><a href="../county/ia-county-dubuque.html">Dubuque County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19061</td></tr><tr><td><a href="../county/ia-county-emmet.html">Emmet County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19063</td></tr><tr><td><a href="../county/ia-county-fayette.html">Fayette County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19065</td></tr><tr><td><a href="../county/ia-county-floyd.html">Floyd County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19067</td></tr><tr><td><a href="../county/ia-county-franklin.html">Franklin County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19069</td></tr><tr><td><a href="../county/ia-county-fremont.html">Fremont County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19071</td></tr><tr><td><a href="../county/ia-county-greene.html">Greene County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19073</td></tr><tr><td><a href="../county/ia-county-grundy.html">Grundy County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19075</td></tr><tr><td><a href="../county/ia-county-guthrie.html">Guthrie County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19077</td></tr><tr><td><a href="../county/ia-county-hamilton.html">Hamilton County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19079</td></tr><tr><td><a href="../county/ia-county-hancock.html">Hancock County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19081</td></tr><tr><td><a href="../county/ia-county-hardin.html">Hardin County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19083</td></tr><tr><td><a href="../county/ia-county-harrison.html">Harrison County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19085</td></tr><tr><td><a href="../county/ia-county-henry.html">Henry County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19087</td></tr><tr><td><a href="../county/ia-county-howard.html">Howard County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19089</td></tr><tr><td><a href="../county/ia-county-humboldt.html">Humboldt County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19091</td></tr><tr><td><a href="../county/ia-county-ida.html">Ida County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19093</td></tr><tr><td><a href="../county/ia-county-iowa.html">Iowa County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19095</td></tr><tr><td><a href="../county/ia-county-jackson.html">Jackson County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19097</td></tr><tr><td><a href="../county/ia-county-jasper.html">Jasper County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19099</td></tr><tr><td><a href="../county/ia-county-jefferson.html">Jefferson County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19101</td></tr><tr><td><a href="../county/ia-county-johnson.html">Johnson County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19103</td></tr><tr><td><a href="../county/ia-county-jones.html">Jones County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19105</td></tr><tr><td><a href="../county/ia-county-keokuk.html">Keokuk County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19107</td></tr><tr><td><a href="../county/ia-county-kossuth.html">Kossuth County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19109</td></tr><tr><td><a href="../county/ia-county-lee.html">Lee County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19111</td></tr><tr><td><a href="../county/ia-county-linn.html">Linn County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19113</td></tr><tr><td><a href="../county/ia-county-louisa.html">Louisa County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19115</td></tr><tr><td><a href="../county/ia-county-lucas.html">Lucas County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19117</td></tr><tr><td><a href="../county/ia-county-lyon.html">Lyon County</a></td><td>county</td><td class=num>1870–1990</td><td class=num>19119</td></tr><tr><td><a href="../county/ia-county-madison.html">Madison County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19121</td></tr><tr><td><a href="../county/ia-county-mahaska.html">Mahaska County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19123</td></tr><tr><td><a href="../county/ia-county-marion.html">Marion County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19125</td></tr><tr><td><a href="../county/ia-county-marshall.html">Marshall County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19127</td></tr><tr><td><a href="../county/ia-county-mills.html">Mills County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19129</td></tr><tr><td><a href="../county/ia-county-mitchell.html">Mitchell County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19131</td></tr><tr><td><a href="../county/ia-county-monona.html">Monona County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19133</td></tr><tr><td><a href="../county/ia-county-monroe.html">Monroe County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19135</td></tr><tr><td><a href="../county/ia-county-montgomery.html">Montgomery County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19137</td></tr><tr><td><a href="../county/ia-county-muscatine.html">Muscatine County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19139</td></tr><tr><td><a href="../county/ia-county-o-brien.html">O&#x27;Brien County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19141</td></tr><tr><td><a href="../county/ia-county-osceola.html">Osceola County</a></td><td>county</td><td class=num>1880–1990</td><td class=num>19143</td></tr><tr><td><a href="../county/ia-county-page.html">Page County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19145</td></tr><tr><td><a href="../county/ia-county-palo-alto.html">Palo Alto County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19147</td></tr><tr><td><a href="../county/ia-county-plymouth.html">Plymouth County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19149</td></tr><tr><td><a href="../county/ia-county-pocahontas.html">Pocahontas County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19151</td></tr><tr><td><a href="../county/ia-county-polk.html">Polk County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19153</td></tr><tr><td><a href="../county/ia-county-pottawattamie.html">Pottawattamie County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19155</td></tr><tr><td><a href="../county/ia-county-poweshiek.html">Poweshiek County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19157</td></tr><tr><td><a href="../county/ia-county-ringgold.html">Ringgold County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19159</td></tr><tr><td><a href="../county/ia-county-sac.html">Sac County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19161</td></tr><tr><td><a href="../county/ia-county-scott.html">Scott County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19163</td></tr><tr><td><a href="../county/ia-county-shelby.html">Shelby County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19165</td></tr><tr><td><a href="../county/ia-county-sioux.html">Sioux County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19167</td></tr><tr><td><a href="../county/ia-county-story.html">Story County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19169</td></tr><tr><td><a href="../county/ia-county-tama.html">Tama County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19171</td></tr><tr><td><a href="../county/ia-county-taylor.html">Taylor County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19173</td></tr><tr><td><a href="../county/ia-county-union.html">Union County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19175</td></tr><tr><td><a href="../county/ia-county-van-buren.html">Van Buren County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19177</td></tr><tr><td><a href="../county/ia-county-wapello.html">Wapello County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19179</td></tr><tr><td><a href="../county/ia-county-warren.html">Warren County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19181</td></tr><tr><td><a href="../county/ia-county-washington.html">Washington County</a></td><td>county</td><td class=num>1840–1990</td><td class=num>19183</td></tr><tr><td><a href="../county/ia-county-wayne.html">Wayne County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19185</td></tr><tr><td><a href="../county/ia-county-webster.html">Webster County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19187</td></tr><tr><td><a href="../county/ia-county-winnebago.html">Winnebago County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19189</td></tr><tr><td><a href="../county/ia-county-winneshiek.html">Winneshiek County</a></td><td>county</td><td class=num>1850–1990</td><td class=num>19191</td></tr><tr><td><a href="../county/ia-county-woodbury.html">Woodbury County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19193</td></tr><tr><td><a href="../county/ia-county-worth.html">Worth County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19195</td></tr><tr><td><a href="../county/ia-county-wright.html">Wright County</a></td><td>county</td><td class=num>1860–1990</td><td class=num>19197</td></tr></tbody></table>
-<p class="foot">Note: Decimals in FIPS codes come from <a href="../pages/p011.jpg">Forstall</a>, who gives every county a code, including counties that no longer exist. A county abolished between 1930 and 1990 keeps the code it had. However, a county which was abolished prior to 1930 never received a code. Such a county is given the code of the county which precedes it alphabetically plus a decimal to hold its place in the list.</p>
-<p class="foot">Compiled by <a href="https://andrewjoung.com">Andrew Joung</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source: Richard L. Forstall (1996), <i>Population of States and Counties of the United States: 1790 to 1990</i>, U.S. Bureau of the Census (public domain). Always check a row against the scan it links to.</p>
+<figure class="map census">
+<div class="census-map state" id="census-map" data-root="../">
+<svg id="cm-svg" role="img" viewBox="0 0 760 498"
+ aria-label="Map of the counties of Iowa on census day">
+<defs>
+<pattern id="cm-hatch" width="4" height="4" patternUnits="userSpaceOnUse"
+ patternTransform="rotate(45)"><rect width="4" height="4" fill="#d3d7dc"/>
+<rect width="1.1" height="4" fill="#8e98a4"/></pattern>
+<clipPath id="cm-today"><path id="cm-clip"/></clipPath>
+</defs>
+<g clip-path="url(#cm-today)">
+<rect x="0" y="0" width="760" height="498" fill="url(#cm-hatch)"/>
+<path id="cm-f6" class="fill none"/><path id="cm-f3" class="fill same"/><path id="cm-f4" class="fill changed"/><path id="cm-f5" class="fill new"/><path id="cm-f0" class="fill same"/><path id="cm-f1" class="fill changed"/><path id="cm-f2" class="fill new"/>
+<path id="cm-thin" class="line thin"/><path id="cm-heavy" class="line heavy"/>
+</g>
+<path id="cm-outline" class="line outline"/>
+<path id="cm-hov" class="hov"/>
+</svg>
+<div class="controls">
+<button id="cm-play" type="button">Play</button>
+<div class="slide">
+<input id="cm-slider" type="range" min="0" max="20" step="1" value="20"
+ aria-label="Census" aria-valuetext="Census of 1990">
+<div class="ticks" aria-hidden="true"><span class="d2 d5" style="left:0%">1790</span><span class="" style="left:5%">1800</span><span class="d2" style="left:10%">1810</span><span class="" style="left:15%">1820</span><span class="d2" style="left:20%">1830</span><span class="d5" style="left:25%">1840</span><span class="d2" style="left:30%">1850</span><span class="" style="left:35%">1860</span><span class="d2" style="left:40%">1870</span><span class="" style="left:45%">1880</span><span class="d2 d5" style="left:50%">1890</span><span class="" style="left:55%">1900</span><span class="d2" style="left:60%">1910</span><span class="" style="left:65%">1920</span><span class="d2" style="left:70%">1930</span><span class="d5" style="left:75%">1940</span><span class="d2" style="left:80%">1950</span><span class="" style="left:85%">1960</span><span class="d2 near2" style="left:90%">1970</span><span class="near1" style="left:95%">1980</span><span class="d2 d5 on" style="left:100%">1990</span></div>
+</div>
+</div>
+<ul class="key"><li><i class="new"></i>New since the previous census</li><li><i class="changed"></i>Boundary changed</li><li><i class="same"></i>Unchanged</li><li><i class="none"></i>U.S. land in no county</li><li><i class="not-yet"></i>Not yet in the United States</li></ul>
+<div class="info empty" id="cm-info" aria-live="polite">Move over a county to see its name.</div>
+</div>
+<noscript><div class="frame"><img src="../img/bg_ia_19900401.svg" width="240" height="158" alt="Map of Iowa with its counties at the 1990 census"></div></noscript>
+<figcaption><a href="../data.html#sources">Source</a></figcaption></figure>
+<table class="listing sortable"><thead><tr><th aria-sort="none"><button type="button">Name<span class="arrow" aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button">Unit<span class="arrow" aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button">Censuses<span class="arrow" aria-hidden="true">↕</span></button></th><th aria-sort="none"><button type="button">FIPS<span class="arrow" aria-hidden="true">↕</span></button></th></tr></thead><tbody><tr><td><a href="../county/ia-county-adair.html">Adair County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19001</td></tr><tr><td><a href="../county/ia-county-adams.html">Adams County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19003</td></tr><tr><td><a href="../county/ia-county-allamakee.html">Allamakee County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19005</td></tr><tr><td><a href="../county/ia-county-appanoose.html">Appanoose County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19007</td></tr><tr><td><a href="../county/ia-county-audubon.html">Audubon County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19009</td></tr><tr><td><a href="../county/ia-county-benton.html">Benton County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19011</td></tr><tr><td><a href="../county/ia-county-black-hawk.html">Black Hawk County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19013</td></tr><tr><td><a href="../county/ia-county-boone.html">Boone County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19015</td></tr><tr><td><a href="../county/ia-county-bremer.html">Bremer County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19017</td></tr><tr><td><a href="../county/ia-county-buchanan.html">Buchanan County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19019</td></tr><tr><td><a href="../county/ia-county-buena-vista.html">Buena Vista County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19021</td></tr><tr><td><a href="../county/ia-county-butler.html">Butler County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19023</td></tr><tr><td><a href="../county/ia-county-calhoun.html">Calhoun County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19025</td></tr><tr><td><a href="../county/ia-county-carroll.html">Carroll County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19027</td></tr><tr><td><a href="../county/ia-county-cass.html">Cass County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19029</td></tr><tr><td><a href="../county/ia-county-cedar.html">Cedar County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19031</td></tr><tr><td><a href="../county/ia-county-cerro-gordo.html">Cerro Gordo County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19033</td></tr><tr><td><a href="../county/ia-county-cherokee.html">Cherokee County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19035</td></tr><tr><td><a href="../county/ia-county-chickasaw.html">Chickasaw County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19037</td></tr><tr><td><a href="../county/ia-county-clarke.html">Clarke County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19039</td></tr><tr><td><a href="../county/ia-county-clay.html">Clay County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19041</td></tr><tr><td><a href="../county/ia-county-clayton.html">Clayton County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19043</td></tr><tr><td><a href="../county/ia-county-clinton.html">Clinton County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19045</td></tr><tr><td><a href="../county/ia-county-crawford.html">Crawford County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19047</td></tr><tr><td><a href="../county/ia-county-dallas.html">Dallas County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19049</td></tr><tr><td><a href="../county/ia-county-davis.html">Davis County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19051</td></tr><tr><td><a href="../county/ia-county-decatur.html">Decatur County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19053</td></tr><tr><td><a href="../county/ia-county-delaware.html">Delaware County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19055</td></tr><tr><td><a href="../county/ia-county-des-moines.html">Des Moines County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19057</td></tr><tr><td><a href="../county/ia-county-dickinson.html">Dickinson County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19059</td></tr><tr><td><a href="../county/ia-county-dubuque.html">Dubuque County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19061</td></tr><tr><td><a href="../county/ia-county-emmet.html">Emmet County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19063</td></tr><tr><td><a href="../county/ia-county-fayette.html">Fayette County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19065</td></tr><tr><td><a href="../county/ia-county-floyd.html">Floyd County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19067</td></tr><tr><td><a href="../county/ia-county-franklin.html">Franklin County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19069</td></tr><tr><td><a href="../county/ia-county-fremont.html">Fremont County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19071</td></tr><tr><td><a href="../county/ia-county-greene.html">Greene County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19073</td></tr><tr><td><a href="../county/ia-county-grundy.html">Grundy County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19075</td></tr><tr><td><a href="../county/ia-county-guthrie.html">Guthrie County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19077</td></tr><tr><td><a href="../county/ia-county-hamilton.html">Hamilton County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19079</td></tr><tr><td><a href="../county/ia-county-hancock.html">Hancock County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19081</td></tr><tr><td><a href="../county/ia-county-hardin.html">Hardin County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19083</td></tr><tr><td><a href="../county/ia-county-harrison.html">Harrison County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19085</td></tr><tr><td><a href="../county/ia-county-henry.html">Henry County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19087</td></tr><tr><td><a href="../county/ia-county-howard.html">Howard County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19089</td></tr><tr><td><a href="../county/ia-county-humboldt.html">Humboldt County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19091</td></tr><tr><td><a href="../county/ia-county-ida.html">Ida County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19093</td></tr><tr><td><a href="../county/ia-county-iowa.html">Iowa County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19095</td></tr><tr><td><a href="../county/ia-county-jackson.html">Jackson County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19097</td></tr><tr><td><a href="../county/ia-county-jasper.html">Jasper County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19099</td></tr><tr><td><a href="../county/ia-county-jefferson.html">Jefferson County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19101</td></tr><tr><td><a href="../county/ia-county-johnson.html">Johnson County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19103</td></tr><tr><td><a href="../county/ia-county-jones.html">Jones County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19105</td></tr><tr><td><a href="../county/ia-county-keokuk.html">Keokuk County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19107</td></tr><tr><td><a href="../county/ia-county-kossuth.html">Kossuth County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19109</td></tr><tr><td><a href="../county/ia-county-lee.html">Lee County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19111</td></tr><tr><td><a href="../county/ia-county-linn.html">Linn County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19113</td></tr><tr><td><a href="../county/ia-county-louisa.html">Louisa County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19115</td></tr><tr><td><a href="../county/ia-county-lucas.html">Lucas County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19117</td></tr><tr><td><a href="../county/ia-county-lyon.html">Lyon County</a></td><td>county</td><td class="num censuses">1870–1990</td><td class="code num">19119</td></tr><tr><td><a href="../county/ia-county-madison.html">Madison County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19121</td></tr><tr><td><a href="../county/ia-county-mahaska.html">Mahaska County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19123</td></tr><tr><td><a href="../county/ia-county-marion.html">Marion County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19125</td></tr><tr><td><a href="../county/ia-county-marshall.html">Marshall County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19127</td></tr><tr><td><a href="../county/ia-county-mills.html">Mills County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19129</td></tr><tr><td><a href="../county/ia-county-mitchell.html">Mitchell County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19131</td></tr><tr><td><a href="../county/ia-county-monona.html">Monona County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19133</td></tr><tr><td><a href="../county/ia-county-monroe.html">Monroe County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19135</td></tr><tr><td><a href="../county/ia-county-montgomery.html">Montgomery County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19137</td></tr><tr><td><a href="../county/ia-county-muscatine.html">Muscatine County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19139</td></tr><tr><td><a href="../county/ia-county-o-brien.html">O&#x27;Brien County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19141</td></tr><tr><td><a href="../county/ia-county-osceola.html">Osceola County</a></td><td>county</td><td class="num censuses">1880–1990</td><td class="code num">19143</td></tr><tr><td><a href="../county/ia-county-page.html">Page County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19145</td></tr><tr><td><a href="../county/ia-county-palo-alto.html">Palo Alto County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19147</td></tr><tr><td><a href="../county/ia-county-plymouth.html">Plymouth County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19149</td></tr><tr><td><a href="../county/ia-county-pocahontas.html">Pocahontas County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19151</td></tr><tr><td><a href="../county/ia-county-polk.html">Polk County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19153</td></tr><tr><td><a href="../county/ia-county-pottawattamie.html">Pottawattamie County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19155</td></tr><tr><td><a href="../county/ia-county-poweshiek.html">Poweshiek County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19157</td></tr><tr><td><a href="../county/ia-county-ringgold.html">Ringgold County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19159</td></tr><tr><td><a href="../county/ia-county-sac.html">Sac County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19161</td></tr><tr><td><a href="../county/ia-county-scott.html">Scott County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19163</td></tr><tr><td><a href="../county/ia-county-shelby.html">Shelby County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19165</td></tr><tr><td><a href="../county/ia-county-sioux.html">Sioux County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19167</td></tr><tr><td><a href="../county/ia-county-story.html">Story County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19169</td></tr><tr><td><a href="../county/ia-county-tama.html">Tama County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19171</td></tr><tr><td><a href="../county/ia-county-taylor.html">Taylor County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19173</td></tr><tr><td><a href="../county/ia-county-union.html">Union County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19175</td></tr><tr><td><a href="../county/ia-county-van-buren.html">Van Buren County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19177</td></tr><tr><td><a href="../county/ia-county-wapello.html">Wapello County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19179</td></tr><tr><td><a href="../county/ia-county-warren.html">Warren County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19181</td></tr><tr><td><a href="../county/ia-county-washington.html">Washington County</a></td><td>county</td><td class="num censuses">1840–1990</td><td class="code num">19183</td></tr><tr><td><a href="../county/ia-county-wayne.html">Wayne County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19185</td></tr><tr><td><a href="../county/ia-county-webster.html">Webster County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19187</td></tr><tr><td><a href="../county/ia-county-winnebago.html">Winnebago County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19189</td></tr><tr><td><a href="../county/ia-county-winneshiek.html">Winneshiek County</a></td><td>county</td><td class="num censuses">1850–1990</td><td class="code num">19191</td></tr><tr><td><a href="../county/ia-county-woodbury.html">Woodbury County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19193</td></tr><tr><td><a href="../county/ia-county-worth.html">Worth County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19195</td></tr><tr><td><a href="../county/ia-county-wright.html">Wright County</a></td><td>county</td><td class="num censuses">1860–1990</td><td class="code num">19197</td></tr></tbody></table>
+<p class="foot">Compiled by <a href="https://andrewjoung.com">Andrew Joung</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Source: Richard L. Forstall (1996), <i>Population of States and Counties of the United States: 1790 to 1990</i>, U.S. Bureau of the Census (public domain).</p>
 </div>
 <script>
 (function () {
   function cellText(row, i) { var c = row.children[i]; return c ? c.textContent : ""; }
-  function isNumeric(v) { return v !== "" && v != null && /^-?[0-9][0-9,]*(\.[0-9]+)?$/.test(v.trim()); }
+  function isNumeric(v) {
+    return v !== "" && v != null && /^-?[0-9][0-9,]*(\.[0-9]+)?$/.test(v.trim());
+  }
   function columnIsNumeric(rows, i) {
     var seen = 0;
     for (var r = 0; r < rows.length && seen < 50; r++) {
@@ -88,12 +186,14 @@ p.cite { font-size: 13px; max-width: 60rem; }
     }
     return seen > 0;
   }
+  function number(v) { return v === "" ? Infinity : parseFloat(v.replace(/,/g, "")); }
   function sortBy(table, i, th) {
     var tbody = table.tBodies[0], rows = Array.prototype.slice.call(tbody.rows);
-    var asc = th.getAttribute("data-dir") !== "asc", numeric = columnIsNumeric(rows, i);
+    var asc = th.getAttribute("data-dir") !== "asc";
+    var numeric = columnIsNumeric(rows, i);
     rows.sort(function (a, b) {
       var av = cellText(a, i).trim(), bv = cellText(b, i).trim(), cmp;
-      if (numeric) cmp = (av === "" ? Infinity : parseFloat(av.replace(/,/g, ""))) - (bv === "" ? Infinity : parseFloat(bv.replace(/,/g, "")));
+      if (numeric) cmp = number(av) - number(bv);
       else cmp = av.localeCompare(bv, undefined, {numeric: true, sensitivity: "base"});
       return asc ? cmp : -cmp;
     });
@@ -101,8 +201,10 @@ p.cite { font-size: 13px; max-width: 60rem; }
     th.setAttribute("data-dir", asc ? "asc" : "desc");
     var ths = th.parentNode.children;
     for (var k = 0; k < ths.length; k++) {
-      var a = ths[k].querySelector(".arrow");
-      if (a) a.textContent = ths[k] === th ? (asc ? "\u25B2" : "\u25BC") : "\u2195";
+      var a = ths[k].querySelector(".arrow"), on = ths[k] === th;
+      if (a) a.textContent = on ? (asc ? "\u25B2" : "\u25BC") : "\u2195";
+      var order = on ? (asc ? "ascending" : "descending") : "none";
+      ths[k].setAttribute("aria-sort", order);
     }
   }
   document.addEventListener("click", function (e) {
@@ -114,5 +216,7 @@ p.cite { font-size: 13px; max-width: 60rem; }
   });
 })();
 </script>
+<script src="../maps/ia.js" defer></script>
+<script src="../maps/census_map.js" defer></script>
 </body>
 </html>

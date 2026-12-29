@@ -1,0 +1,14 @@
+# Left out of a release archive (git archive, GitHub's zip file, the Zenodo
+# deposit): the pages, the scans and the maps. The deposit holds the data,
+# the documentation and the script.
+/index.html export-ignore
+/data.html export-ignore
+/bgb.html export-ignore
+/county export-ignore
+/state export-ignore
+/pages export-ignore
+/img export-ignore
+/maps export-ignore
+/sitemap.xml export-ignore
+/.nojekyll export-ignore
+/.gitattributes export-ignore

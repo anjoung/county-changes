@@ -64,6 +64,11 @@ p.lead { font-size: 15px; max-width: 60rem; margin: 0.2rem 0 0.7rem; }
 .state-links { list-style: none; padding: 0; margin: 0 0 1rem; columns: 10rem;
   max-width: 60rem; }
 .state-links li { padding: 0.1rem 0; }
+.census-map.us { max-width: max(46rem, calc((100vh - 11rem) * 1.6));
+  container: us-map / inline-size; }
+@container us-map (max-width: 960px) {
+  .census-map.us .info { min-height: 4.1em; }
+}
 @media (hover: none) {
   .census-map.us .info { display: none; }
 }
